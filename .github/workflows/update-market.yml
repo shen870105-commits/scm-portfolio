@@ -1,10 +1,6 @@
-name: 每日行情與 Pages 發布
+name: 發布作品集至 GitHub Pages
 
 on:
-  schedule:
-    # 台灣時間每日 18:17；排程可能因 GitHub 負載延遲。
-    - cron: '17 18 * * *'
-      timezone: Asia/Taipei
   workflow_dispatch:
   push:
     branches: [main]
@@ -29,28 +25,10 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: 檢查解析與快照規則
+      - name: 檢查模擬器並打包靜態網站
         run: |
-          python -m unittest discover -s tests -v
-          node --test tests/test_snapshot.mjs
-      - name: 安裝布蘭特公開頁瀏覽器
-        run: |
-          python -m pip install -r server/requirements.txt
-          python -m playwright install --with-deps chromium
-      - name: 取得本輪行情並產生快照
-        run: python -m server.export_snapshot --output .private/market-latest.json
-      - name: 打包公開網站
-        run: python scripts/build_site.py --snapshot .private/market-latest.json --output dist
-      - name: 記錄本輪狀態
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          data=json.loads(Path('.private/market-latest.json').read_text())
-          text=f"### 每日快照\n產生時間：{data['generatedAt']}\n\n可公開數值：{data['summary']['published']} / {data['summary']['total']}\n\n未取得或未確認項目顯示缺值，沒有舊資料回填。\n"
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as file:
-              file.write(text)
-          PY
+          node --test tests/test_simulator.mjs
+          python scripts/build_site.py --output dist
       - name: 上傳 Pages 網站產物
         uses: actions/upload-pages-artifact@v4
         with:

@@ -29,8 +29,8 @@ export const profile = {
         "從鋁擠型的六步流程出發，探索製程目的與現場管理心法。"
       ],
       [
-        "數據與成本",
-        "查看每日原物料與匯率快照，手動試算製造成本、報價與毛利率。"
+        "成本與報價模擬器",
+        "輸入鋁價與匯率，試算製造成本、報價與毛利率，比較不同情境。"
       ],
       [
         "跨國專案",
@@ -44,8 +44,8 @@ export const profile = {
     "footer": "公開製程知識與自製示意；業務示範資料均為虛構，不代表任何公司實際紀錄。",
     "skip": "跳至主要內容",
     "subtitle": "從原料到成品交付的實戰整合",
-    "dataStatus": "每日快照 / 來源狀態透明",
-    "dataEnter": "查看數據模組"
+    "dataStatus": "互動試算",
+    "dataEnter": "開始試算"
   },
   "en": {
     "name": "SCM Portfolio",
@@ -76,8 +76,8 @@ export const profile = {
         "Explore six core extrusion steps, their purpose, and practical management insights."
       ],
       [
-        "Market data & costs",
-        "Review daily market snapshots and simulate manufacturing costs, quotes and gross margins manually."
+        "Cost & quotation simulator",
+        "Enter aluminium prices and exchange rates to compare costs, quotes and gross margins."
       ],
       [
         "Cross-border projects",
@@ -91,7 +91,7 @@ export const profile = {
     "footer": "Public process information and original illustrations. All business demonstration data is fictional and does not represent any company’s actual records.",
     "skip": "Skip to main content",
     "subtitle": "Connecting Materials, Production, and Delivery Through Hands-on Experience",
-    "dataStatus": "DAILY SNAPSHOTS / SOURCE STATUS",
-    "dataEnter": "View the data module"
+    "dataStatus": "INTERACTIVE SIMULATOR",
+    "dataEnter": "Start simulation"
   }
 };
