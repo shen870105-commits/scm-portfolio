@@ -30,7 +30,7 @@ export const profile = {
       ],
       [
         "數據與成本",
-        "每日排程更新原物料與匯率快照，清楚標示來源、時間與可用狀態。"
+        "查看每日原物料與匯率快照，手動試算製造成本、報價與毛利率。"
       ],
       [
         "跨國專案",
@@ -77,7 +77,7 @@ export const profile = {
       ],
       [
         "Market data & costs",
-        "Daily snapshots of materials and exchange rates, with source, time, and availability clearly labelled."
+        "Review daily market snapshots and simulate manufacturing costs, quotes and gross margins manually."
       ],
       [
         "Cross-border projects",
